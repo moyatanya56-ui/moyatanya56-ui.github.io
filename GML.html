@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Grupo Industrial GML</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 2px solid #e5e5e5;
+  background: white;
+  position: sticky;
+  top: 0;
+}
+
+.logo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-titulo img {
+  height: 42px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ===== MENU ===== */
+.menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: absolute;
+  top: 75px;
+  right: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  display: none;
+  flex-direction: column;
+  width: 170px;
+}
+
+nav a {
+  padding: 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  border-bottom: 1px solid #eee;
+}
+
+.menu-toggle:checked + label + nav {
+  display: flex;
+}
+
+/* ===== CARRITO HEADER ===== */
+.carrito-icono {
+  position: relative;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.carrito-contador {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: black;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 7px;
+  font-size: 12px;
+}
+
+
+/* ===== SECCIONES ===== */
+section {
+  display: none;
+  padding: 70px 40px;
+}
+
+section:target {
+  display: block;
+}
+
+body:not(:has(:target)) #inicio {
+  display: block;
+}
+
+#inicio {
+  background: #111;
+  color: white;
+  text-align: center;
+}
+
+#inicio h2 {
+  font-size: 36px;
+}
+
+#inicio p {
+  max-width: 900px;
+  margin: 15px auto;
+  line-height: 1.7;
+}
+
+/* ===== PRODUCTOS ===== */
+.productos {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.producto {
+  width: 280px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  text-align: center;
+}
+
+.producto img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* ===== CONTADOR ===== */
+.contador {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.contador button {
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+}
+
+/* ===== BOTONES ===== */
+button {
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+button:hover {
+  background: #333;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #f2f2f2;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+footer a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+.seccion-centrada {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.resumen-box {
+  background: #f0f0f0;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px auto;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+}
+
+.resumen-box pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-titulo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2015.png">
+    <h1>Grupo Industrial GML</h1>
+  </div>
+
+  <div class="header-right">
+
+    <!-- Carrito -->
+    <a href="#carrito" class="carrito-icono">
+      🛒
+      <span class="carrito-contador" id="contador">0</span>
+    </a>
+
+    <!-- Menu -->
+    <input type="checkbox" id="menu" class="menu-toggle">
+    <label for="menu" class="menu-icon">☰</label>
+
+<nav>
+  <a href="#inicio" onclick="mostrarSeccion('inicio')">Inicio</a>
+  <a href="#productos" onclick="mostrarSeccion('productos')">Productos</a>
+  <a href="#contacto" onclick="mostrarSeccion('contacto')">Contacto</a>
+</nav>
+
+  </div>
+</header>
+
+
+<!-- INICIO -->
+<section id="inicio">
+  <h2>Soluciones integrales en seguridad industrial y uniformes de trabajo</h2>
+  <p>En Grupo Industrial GLM nos especializamos en la fabricación y comercialización de uniformes industriales, ropa de seguridad y equipo de protección personal (EPP), diseñados para cumplir con los más altos estándares de calidad y certificación.</p>
+  <p>Trabajamos con marcas reconocidas a nivel nacional y ofrecemos una amplia variedad de productos enfocados en la protección, comodidad y durabilidad que las empresas requieren para el desempeño diario de sus operaciones. Nuestro compromiso es brindar soluciones eficientes que se adapten a cada industria, cuidando siempre la seguridad del personal.</p>
+  <p>Con más de 50 años de experiencia, somos una empresa honesta y confiable, respaldada por un equipo capacitado que brinda asesoría personalizada en todo momento, garantizando productos con Calidad, Certificación y Costo (CCC).</p>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <h2>Nuestros Productos</h2>
+
+  <div class="productos">
+
+    <div class="producto">
+<img src="https://http2.mlstatic.com/D_NQ_NP_739533-MLM79020837040_092024-O-botas-caterpillar-invader-mid-p91757-casquillo.webp" alt="Botas Caterpillar">
+      <h3>Botas Caterpillar</h3>
+      <p>$2,899 MXN</p>
+      <div class="contador">
+        <button onclick="cambiar('u',-1)">−</button>
+        <span id="u">0</span>
+        <button onclick="cambiar('u',1)">+</button>
+      </div>
+      <button onclick="agregar('Botas Caterpillar',2899,'u')">Agregar</button>
+    </div>
+
+    <div class="producto">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9rzxa-f1OzaL_NtW1-3gHGDXUsI6DYeWpe8SUVUOvhw&s=10" alt="Equipo de protección personal">
+      <h3>Equipo de protección personal</h3>
+      <p>$899 MXN</p>
+      <div class="contador">
+        <button onclick="cambiar('epp',-1)">−</button>
+        <span id="epp">0</span>
+        <button onclick="cambiar('epp',1)">+</button>
+      </div>
+      <button onclick="agregar('Equipo de Protección Personal',899,'epp')">Agregar</button>
+    </div>
+
+    <div class="producto">
+<img src="https://www.unitam.com/media/catalog/product/o/v/ovimlrca2710c38_1.png" alt="Uniforme industrial">
+      <h3>Uniforme industrial</h3>
+      <p>$1,300 MXN</p>
+      <div class="contador">
+        <button onclick="cambiar('rs',-1)">−</button>
+        <span id="rs">0</span>
+        <button onclick="cambiar('rs',1)">+</button>
+      </div>
+      <button onclick="agregar('Ropa de Seguridad',1300,'rs')">Agregar</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CARRITO -->
+<section id="carrito" class="seccion-centrada">
+  <h2>Tu carrito</h2>
+
+  <ul id="lista"></ul>
+
+  <p>
+    <strong>Total: $<span id="total">0</span> MXN</strong>
+  </p>
+
+  <a href="#pago">
+    <button onclick="enviarTotal()">Confirmar carrito</button>
+  </a>
+</section>
+
+<!-- TRANSFERENCIA -->
+<section id="transferencia" class="seccion-centrada">
+  <h2>Pago por Transferencia</h2>
+
+  <p>Realiza tu depósito a la siguiente cuenta:</p>
+
+  <h3>💳 Cuenta CLABE: 012180015499317294</h3>
+  <h3>Beneficiario: MAURICIO VINIEGRA</h3>
+  <h3>Banco: BBVA</h3>
+
+  <hr>
+
+  <div class="resumen-box">
+    <h4>Resumen de tu compra</h4>
+    <pre id="resumen-compra">Cargando...</pre>
+  </div>
+
+  <h3>Sube tu comprobante</h3>
+
+  <!-- ✅ FORMULARIO -->
+  <form id="formulario-comprobante">
+    <input type="file" id="comprobante" accept="image/*" required><br><br>
+
+    <input type="text" id="nombre" placeholder="Tu nombre completo" required><br><br>
+    <input type="email" id="correo" placeholder="Tu correo electrónico" required><br><br>
+
+    <button type="submit">Enviar comprobante</button>
+  </form>
+
+  <br>
+
+  <a href="#pago">
+    <button>Regresar</button>
+  </a>
+</section>
+
+<!-- AGRADECIMIENTO -->
+<section id="agradecimiento" class="seccion-centrada">
+  <h2>¡Gracias por tu compra!</h2>
+
+  <p>Hemos recibido tu comprobante.</p>
+  <p>En breve validaremos tu pago.</p>
+
+<button class="boton" onclick="vaciarCarrito(); mostrarSeccion('seleccion-asientos')">
+  Volver a la Página Principal
+</button>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <h2>Contacto</h2>
+  <p>Av. Industria 123, CDMX</p>
+  <p>Tel: (55) 1234 5678</p>
+</section>
+
+
+<!-- PAGO -->
+<section id="pago" class="seccion-centrada">
+  <h2>Selecciona tu método de pago</h2>
+
+  <p>
+    <strong>Total a pagar:</strong>
+    $<span id="total-pago">0</span> MXN
+  </p>
+
+<a href="#transferencia">
+  <button onclick="generarResumen()">Transferencia bancaria</button>
+</a>
+  <br><br>
+
+  <a href="#carrito">
+    <button>Regresar</button>
+  </a>
+</section>
+
+<footer>
+  <p><strong>Oficina Central</strong></p>
+  <p>Av. Industria 123, CDMX</p>
+  <p>Tel: (55) 1234 5678</p>
+  <p>
+    Instagram:
+    <a href="https://www.instagram.com/netflixlat" target="_blank">@netflixlat</a>
+  </p>
+  <p>© 2026 Grupo Industrial GML</p>
+</footer>
+
+<script>
+let carrito = {};
+let total = 0;
+let contador = 0;
+
+function cambiar(id, valor) {
+  let span = document.getElementById(id);
+  let num = parseInt(span.textContent) + valor;
+  if (num < 0) num = 0;
+  span.textContent = num;
+}
+
+function agregar(nombre, precio, id) {
+  const cantidad = parseInt(document.getElementById(id).textContent);
+  if (cantidad === 0) return;
+
+  if (!carrito[nombre]) {
+    carrito[nombre] = { precio, cantidad: 0 };
+  }
+
+  carrito[nombre].cantidad += cantidad;
+  document.getElementById(id).textContent = 0;
+  renderCarrito();
+}
+
+function renderCarrito() {
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  total = 0;
+  contador = 0;
+
+  for (let producto in carrito) {
+    const item = carrito[producto];
+    const subtotal = item.precio * item.cantidad;
+
+    total += subtotal;
+    contador += item.cantidad;
+
+    const li = document.createElement("li");
+    li.innerHTML = `
+      ${producto}<br>
+      <button onclick="modificar('${producto}', -1)">−</button>
+      ${item.cantidad}
+      <button onclick="modificar('${producto}', 1)">+</button>
+      — $${subtotal}
+    `;
+    lista.appendChild(li);
+  }
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("contador").textContent = contador;
+}
+
+function modificar(producto, cambio) {
+  carrito[producto].cantidad += cambio;
+  if (carrito[producto].cantidad <= 0) delete carrito[producto];
+  renderCarrito();
+}
+
+function vaciarCarrito() {
+  carrito = {};
+  total = 0;
+  contador = 0;
+
+  document.getElementById("lista").innerHTML = "";
+  document.getElementById("total").textContent = "0";
+  document.getElementById("contador").textContent = "0";
+}
+
+function enviarTotal() {
+  document.getElementById("total-pago").textContent = total;
+}
+
+function generarResumen() {
+  let texto = "";
+  for (let producto in carrito) {
+    const item = carrito[producto];
+    texto += `${item.cantidad} x ${producto} — $${item.precio * item.cantidad} MXN\n`;
+  }
+  texto += `\nTotal a pagar: $${total} MXN`;
+  document.getElementById("resumen-compra").textContent = texto;
+}
+
+/* ✅ ESTA ES LA FUNCIÓN CLAVE */
+function mostrarSeccion(id) {
+  location.hash = "#" + id;
+  const menu = document.getElementById("menu");
+  if (menu) menu.checked = false;
+}
+
+/* ✅ FORMULARIO */
+document.getElementById("formulario-comprobante").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nombre = document.getElementById("nombre").value.trim();
+  const correo = document.getElementById("correo").value.trim();
+  const comprobante = document.getElementById("comprobante").files.length;
+
+  if (!nombre || !correo || comprobante === 0) {
+    alert("Por favor, completa todos los campos y sube tu comprobante.");
+    return;
+  }
+
+  alert("✅ Comprobante enviado correctamente. En breve validaremos tu pago.");
+  this.reset();
+  mostrarSeccion("agradecimiento");
+});
+</script>
+
+</body>
+</html>
